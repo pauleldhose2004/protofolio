@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paul Eldhose — Software Engineer, Systems &amp; Cryptography</title>
+<meta name="description" content="Portfolio of Paul Eldhose — Computer Science Engineer specializing in post-quantum cryptography, real-time systems, and lossless data compression.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink-900:#080c12;
+    --ink-800:#0f1620;
+    --ink-750:#131b26;
+    --line:#202b38;
+    --line-soft:#161f2a;
+    --paper:#ece7da;
+    --muted:#8a93a6;
+    --muted-dim:#5b6373;
+    --signal:#57e3c4;
+    --signal-dim:#2f6e63;
+    --alert:#ff6b57;
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    background:var(--ink-900);
+    color:var(--paper);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--signal); color:var(--ink-900);}
+
+  :focus-visible{outline:2px solid var(--signal); outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* ---------- background texture ---------- */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(8,12,18,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:var(--maxw); margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono); font-size:14px; letter-spacing:0.02em;
+    color:var(--paper); text-decoration:none; display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal);}
+  .navlinks{display:flex; gap:28px; list-style:none;}
+  .navlinks a{
+    font-family:var(--mono); font-size:13px; text-decoration:none; color:var(--muted);
+    text-transform:lowercase; letter-spacing:0.02em; transition:color 0.2s;
+  }
+  .navlinks a:hover{color:var(--signal);}
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; border:1px solid var(--line);
+    padding:8px 14px; border-radius:3px; text-decoration:none; color:var(--paper);
+    transition:border-color 0.2s, color 0.2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{border-color:var(--signal); color:var(--signal);}
+  .navlinks-mobile{display:none;}
+  @media (max-width:720px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- eyebrow / section labels ---------- */
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--signal);
+    text-transform:uppercase; letter-spacing:0.14em; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:"//"; color:var(--signal-dim);}
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:96px 0 88px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-kicker{
+    font-family:var(--mono); font-size:13px; color:var(--muted);
+    margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .status-dot{width:8px; height:8px; border-radius:50%; background:var(--signal); box-shadow:0 0 10px var(--signal); flex-shrink:0;}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    line-height:1.03;
+    color:var(--paper);
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero-sub{
+    font-size:clamp(1.05rem, 2vw, 1.3rem);
+    color:var(--muted);
+    max-width:620px;
+    font-weight:400;
+    margin-bottom:38px;
+  }
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px;}
+  .btn{
+    font-family:var(--mono); font-size:14px; padding:13px 24px; border-radius:3px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:all 0.2s; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--signal); color:var(--ink-900); font-weight:600;}
+  .btn-primary:hover{background:#78ecd2; transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--signal); color:var(--signal);}
+
+  .hero-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .hero-links a{
+    font-family:var(--mono); font-size:13px; color:var(--muted); text-decoration:none;
+    display:flex; align-items:center; gap:7px; transition:color 0.2s;
+  }
+  .hero-links a:hover{color:var(--signal);}
+  .hero-links svg{width:15px; height:15px; opacity:0.75;}
+
+  /* ---------- verified checksum divider (signature element) ---------- */
+  .checksum-divider{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em;
+    color:var(--muted-dim); white-space:nowrap; overflow:hidden;
+    padding:26px 0; display:flex; align-items:center; gap:14px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--ink-800);
+  }
+  .checksum-divider .hash{
+    display:inline-block; overflow:hidden;
+  }
+  .checksum-divider .verified-tag{
+    color:var(--signal); font-weight:600; flex-shrink:0;
+    display:flex; align-items:center; gap:6px;
+  }
+  .checksum-divider .verified-tag::before{content:"✓";}
+
+  /* ---------- generic section ---------- */
+  section{padding:88px 0; border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:48px; max-width:680px;}
+  .section-head h2{font-size:clamp(1.7rem, 3.4vw, 2.3rem); color:var(--paper);}
+  .section-head p{color:var(--muted); margin-top:12px; font-size:1.02rem;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:56px;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--muted); margin-bottom:16px; font-size:1.02rem;}
+  .about-text strong{color:var(--paper); font-weight:600;}
+  .facts{
+    background:var(--ink-800); border:1px solid var(--line); border-radius:6px;
+    padding:26px; align-self:start;
+  }
+  .fact-row{
+    display:flex; justify-content:space-between; padding:12px 0;
+    border-bottom:1px solid var(--line-soft); font-size:0.92rem;
+  }
+  .fact-row:last-child{border-bottom:none;}
+  .fact-row .k{font-family:var(--mono); color:var(--muted-dim); text-transform:uppercase; font-size:0.75rem; letter-spacing:0.06em; padding-top:2px;}
+  .fact-row .v{color:var(--paper); text-align:right; font-weight:500;}
+
+  /* ---------- education timeline ---------- */
+  .timeline{border-left:1px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 40px 32px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-5.5px; top:4px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--ink-900); border:2px solid var(--signal);
+  }
+  .tl-year{font-family:var(--mono); font-size:12.5px; color:var(--signal); margin-bottom:6px;}
+  .tl-item h3{font-size:1.15rem; color:var(--paper); margin-bottom:4px;}
+  .tl-item .school{color:var(--muted); font-size:0.95rem; margin-bottom:6px;}
+  .tl-item .score{font-family:var(--mono); font-size:0.82rem; color:var(--muted-dim);}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .skill-card{background:var(--ink-800); padding:26px;}
+  .skill-card h3{
+    font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--muted-dim); margin-bottom:16px;
+  }
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:12.5px; padding:6px 11px; border-radius:3px;
+    background:var(--ink-750); border:1px solid var(--line); color:var(--paper);
+  }
+
+  /* ---------- experience ---------- */
+  .exp-card{
+    background:var(--ink-800); border:1px solid var(--line); border-radius:6px;
+    padding:32px;
+  }
+  .exp-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:18px; flex-wrap:wrap;}
+  .exp-top h3{font-size:1.3rem; color:var(--paper);}
+  .exp-top .company{color:var(--signal); font-family:var(--mono); font-size:0.92rem; margin-top:4px;}
+  .exp-date{font-family:var(--mono); font-size:0.82rem; color:var(--muted-dim); white-space:nowrap;}
+  .exp-list{list-style:none;}
+  .exp-list li{
+    color:var(--muted); font-size:0.96rem; padding-left:20px; position:relative; margin-bottom:10px;
+  }
+  .exp-list li::before{content:"–"; position:absolute; left:0; color:var(--signal-dim);}
+  .exp-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
+
+  /* ---------- publication ---------- */
+  .pub-card{
+    background:linear-gradient(135deg, var(--ink-800), var(--ink-750));
+    border:1px solid var(--line); border-radius:6px; padding:34px;
+    position:relative; overflow:hidden;
+  }
+  .pub-badge{
+    font-family:var(--mono); font-size:11px; color:var(--signal); text-transform:uppercase;
+    letter-spacing:0.1em; border:1px solid var(--signal-dim); padding:5px 10px; border-radius:3px;
+    display:inline-block; margin-bottom:18px;
+  }
+  .pub-card h3{font-size:1.35rem; color:var(--paper); margin-bottom:6px; line-height:1.35;}
+  .pub-venue{color:var(--muted); font-size:0.92rem; margin-bottom:18px; font-family:var(--mono);}
+  .pub-card p{color:var(--muted); font-size:0.98rem; margin-bottom:22px; max-width:640px;}
+  .pub-metrics{display:flex; gap:36px; flex-wrap:wrap;}
+  .metric .num{font-family:var(--display); font-size:1.9rem; color:var(--signal); font-weight:600;}
+  .metric .label{font-family:var(--mono); font-size:0.75rem; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.05em; margin-top:2px;}
+
+  /* ---------- projects ---------- */
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:20px;}
+  .proj-card{
+    background:var(--ink-800); border:1px solid var(--line); border-radius:6px;
+    padding:28px; display:flex; flex-direction:column; transition:border-color 0.2s, transform 0.2s;
+  }
+  .proj-card:hover{border-color:var(--signal-dim); transform:translateY(-2px);}
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; gap:10px;}
+  .proj-card h3{font-size:1.12rem; color:var(--paper); line-height:1.35;}
+  .proj-status{
+    font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
+    padding:4px 8px; border-radius:3px; white-space:nowrap; flex-shrink:0;
+  }
+  .status-live{color:var(--signal); border:1px solid var(--signal-dim);}
+  .status-progress{color:var(--alert); border:1px solid #6b3a33;}
+  .proj-card p{color:var(--muted); font-size:0.92rem; margin-bottom:18px; flex-grow:1;}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;}
+  .proj-tags .tag{font-size:11px; padding:4px 9px;}
+  .proj-link{
+    font-family:var(--mono); font-size:12.5px; color:var(--signal); text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .proj-link:hover{text-decoration:underline;}
+  .proj-link.disabled{color:var(--muted-dim); cursor:default;}
+
+  /* ---------- certs ---------- */
+  .cert-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px;}
+  .cert-card{
+    border:1px solid var(--line); border-radius:6px; padding:20px;
+    display:flex; align-items:flex-start; gap:14px; background:var(--ink-800);
+  }
+  .cert-icon{
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--signal-dim);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--signal); font-family:var(--mono); font-size:13px;
+  }
+  .cert-card h4{font-size:0.95rem; color:var(--paper); margin-bottom:3px; font-weight:600;}
+  .cert-card p{color:var(--muted-dim); font-size:0.82rem;}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;}
+  @media (max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-list{list-style:none;}
+  .contact-list li{
+    border-bottom:1px solid var(--line-soft); padding:18px 0;
+  }
+  .contact-list a{
+    display:flex; justify-content:space-between; align-items:center; text-decoration:none;
+    color:var(--paper); font-size:1.02rem; transition:color 0.2s;
+  }
+  .contact-list a:hover{color:var(--signal);}
+  .contact-list .k{font-family:var(--mono); font-size:0.72rem; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:4px;}
+  .contact-cta{
+    background:var(--ink-800); border:1px solid var(--line); border-radius:6px; padding:32px;
+  }
+  .contact-cta h3{color:var(--paper); font-size:1.2rem; margin-bottom:10px;}
+  .contact-cta p{color:var(--muted); font-size:0.94rem; margin-bottom:22px;}
+
+  footer{padding:36px 0; text-align:center;}
+  footer p{font-family:var(--mono); font-size:12px; color:var(--muted-dim);}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><span class="dot"></span>paul.eldhose</a>
+    <ul class="navlinks">
+      <li><a href="#about">about</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#research">research</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:pauleldhose2004@gmail.com">get in touch</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="border-bottom:none; padding-bottom:0;">
+    <div class="wrap">
+      <div class="hero-kicker"><span class="status-dot"></span>open to software developer &amp; AI developer roles — Kerala / </div>
+      <h1 class="reveal">Paul Eldhose<br>builds systems that <span class="accent">verify themselves.</span></h1>
+      <p class="hero-sub reveal">Computer Science Engineering graduate working across post-quantum cryptography, real-time systems, and lossless compression — where correctness isn't optional and every byte has to check out.</p>
+      <div class="hero-cta reveal">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="Paul_Eldhose_Resume.pdf" class="btn btn-ghost" download>Download résumé ↓</a>
+      </div>
+      <div class="hero-links reveal">
+        <a href="https://github.com/pauleldhose2004" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.08.78 2.17v3.22c0 .3.21.66.79.55C20.21 21.39 23.5 17.08 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>
+          github
+        </a>
+        <a href="https://www.linkedin.com/in/paule2004" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+          linkedin
+        </a>
+        <a href="mailto:pauleldhose2004@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>
+          pauleldhose2004@gmail.com
+        </a>
+        <a href="tel:+919446892728">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v4a2 2 0 0 1-2 2C9.7 20 4 14.3 4 7a2 2 0 0 1 0-4Z"/></svg>
+          +91 94468 92728
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="checksum-divider">
+    <div class="wrap" style="display:flex; align-items:center; gap:14px; width:100%;">
+      <span class="hash" id="hashstring">4a1f9e2c7b0d3856ff21ec49a08b7d1e6f3c0245abfe190d7c6b432a109e8f5</span>
+      <span class="verified-tag">restoration verified — 0 bytes lost</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">about</div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a <strong>Computer Science Engineering graduate (2026)</strong> from Adi Shankara Institute of Engineering and Technology, Kalady, with a track record of shipping software end to end — backend APIs, real-time systems, and packaged desktop tools included.</p>
+          <p>My work centers on a simple idea: <strong>things should provably be correct.</strong> In cryptography, that means designing key exchanges that resist tampering. In compression, it means restoring a file bit-for-bit and proving it with a hash, not a guess. I picked up frameworks and languages as each project demanded them, rather than sticking to one stack.</p>
+          <p>I co-authored and presented <strong>"UHPQ-KEX: Unified Hybrid Post-Quantum Key Exchange"</strong> at the IEEE CE2CT 2026 international conference, and completed a software development internship at <strong>GloboSoft</strong>, shipping features in a live production codebase.</p>
+        </div>
+        <div class="facts reveal">
+          <div class="fact-row"><span class="k">Based in</span><span class="v">Kerala, India</span></div>
+          <div class="fact-row"><span class="k">Degree</span><span class="v">B.Tech CSE, 2026</span></div>
+          <div class="fact-row"><span class="k">CGPA</span><span class="v">7.61</span></div>
+          <div class="fact-row"><span class="k">Focus</span><span class="v">Backend · Cryptography · Systems</span></div>
+          <div class="fact-row"><span class="k">Targeting</span><span class="v"> ·  · </span></div>
+          <div class="fact-row"><span class="k">Languages</span><span class="v">English, Malayalam</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">education</div>
+        <h2>A straight line, no rounding errors</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-year">2022 — 2026</div>
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <div class="school">Adi Shankara Institute of Engineering and Technology, Kalady</div>
+          <div class="score">CGPA 7.61</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">2020 — 2022</div>
+          <h3>Higher Secondary Education</h3>
+          <div class="school">MGM Higher Secondary School, Perumbavoor</div>
+          <div class="score">GPA 8.9</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">2020</div>
+          <h3>Secondary School Education</h3>
+          <div class="school">Mar Kauma Higher Secondary School, Vengoor</div>
+          <div class="score">GPA 10</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">stack</div>
+        <h2>What I build with</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3>Languages</h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">SQL</span><span class="tag">TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Frameworks &amp; Runtime</h3>
+          <div class="skill-tags">
+            <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Electron</span><span class="tag">Socket.IO</span><span class="tag">WebCrypto API</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Core CS &amp; Security</h3>
+          <div class="skill-tags">
+            <span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">DBMS</span><span class="tag">Applied Cryptography</span><span class="tag">Networking</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Tools &amp; Platforms</h3>
+          <div class="skill-tags">
+            <span class="tag">Git / GitHub</span><span class="tag">ffmpeg</span><span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">Flutter / Dart</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">experience</div>
+        <h2>Time in a live codebase</h2>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <h3>Software Development Intern</h3>
+            <div class="company">GloboSoft Solutions</div>
+          </div>
+          <div class="exp-date">Jun 2025 — Aug 2025</div>
+        </div>
+        <ul class="exp-list">
+          <li>Developed and maintained application features end to end (Flutter/Dart), working directly in a live codebase alongside the existing engineering team.</li>
+          <li>Performed debugging, testing, and performance optimization across application modules to improve stability and responsiveness.</li>
+          <li>Collaborated using Git in a standard workflow, including code review and iterative feature delivery.</li>
+          <li>Built practical fluency in agile practices, from task breakdown to release-ready handoff.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Git Workflow</span><span class="tag">Debugging</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">research</div>
+        <h2>Published work</h2>
+      </div>
+      <div class="pub-card reveal">
+        <span class="pub-badge">IEEE CE2CT 2026 · Presented</span>
+        <h3>UHPQ-KEX: Unified Hybrid Post-Quantum Key Exchange</h3>
+        <div class="pub-venue">Co-authored &amp; presented, international conference</div>
+        <p>A hybrid ML-KEM-768 + ECDH key exchange scheme with SHAKE-256 key derivation and AES-256-GCM. The core contribution: binding the exchanged protocol artifacts (ciphertext and ECDH share) directly into the KDF call itself, so a compromised classical or quantum channel alone can't forge a session key — distinguishing it from prior schemes that ran the two exchanges in parallel without cross-binding them.</p>
+        <div class="pub-metrics">
+          <div class="metric"><div class="num">3.12ms</div><div class="label">mean latency</div></div>
+          <div class="metric"><div class="num">0.18ms</div><div class="label">std deviation</div></div>
+          <div class="metric"><div class="num">2</div><div class="label">algorithms bound</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">projects</div>
+        <h2>Shipped, not just scoped</h2>
+        <p>Four projects, each solving one exact problem — from securing a message in transit to restoring a file down to the last bit.</p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="proj-card reveal">
+          <div class="proj-top">
+            <h3>Post-Quantum Secure Communication System</h3>
+            <span class="proj-status status-live">Live repo</span>
+          </div>
+          <p>Real-time messaging platform combining ML-KEM (Kyber), ML-DSA (Dilithium), ECDH, and AES-256-GCM. Transcript-bound hybrid key derivation and end-to-end encrypted delivery in a zero-trust server architecture — the research basis for the IEEE paper above.</p>
+          <div class="proj-tags">
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">WebSockets</span><span class="tag">WebCrypto</span>
+          </div>
+          <a class="proj-link" href="https://github.com/pauleldhose2004/PQC-communication" target="_blank" rel="noopener">View repository →</a>
+        </div>
+<div class="proj-card reveal">
+          <div class="proj-top">
+            <h3>Bulk Video Compression Desktop App</h3>
+            <span class="proj-status status-live">Packaged .exe</span>
+          </div>
+          <p>Desktop tool for batch-compressing video libraries with live progress over Socket.IO, an ffmpeg pipeline under the hood, optional auth, and Cloudflare Tunnel sharing — packaged as a Windows installer with electron-builder.</p>
+          <div class="proj-tags">
+            <span class="tag">Electron</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Socket.IO</span><span class="tag">ffmpeg</span>
+          </div>
+          <span class="proj-link disabled">Private build</span>
+        </div>
+
+        <div class="proj-card reveal">
+          <div class="proj-top">
+            <h3>College Exam Hall Seating System</h3>
+            <span class="proj-status status-live">Live repo</span>
+          </div>
+          <p>Full-stack system automating exam hall seat allocation with optimized allocation logic and SQL-based data processing — cutting manual effort and allocation errors versus the prior manual process.</p>
+          <div class="proj-tags">
+            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Full-stack</span>
+          </div>
+          <a class="proj-link" href="https://github.com/pauleldhose2004/esa-frontend" target="_blank" rel="noopener">Frontend →</a>
+          &nbsp;&nbsp;<a class="proj-link" href="https://github.com/pauleldhose2004/esa-backend" target="_blank" rel="noopener">Backend →</a>
+        </div>
+
+        <div class="proj-card reveal">
+          <div class="proj-top">
+            <h3>AI-Powered Smart Navigation for Heavy Vehicles</h3>
+            <span class="proj-status status-live">Live repo</span>
+          </div>
+          <p>Route optimization system for heavy vehicles accounting for traffic and real-world operational constraints, with algorithm-based path optimization built for scalable transportation scenarios.</p>
+          <div class="proj-tags">
+            <span class="tag">Python</span><span class="tag">Route Optimization</span><span class="tag">Algorithms</span>
+          </div>
+          <a class="proj-link" href="https://github.com/pauleldhose2004/smart-navigation-for-heavy-vehicles" target="_blank" rel="noopener">View repository →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">certifications</div>
+        <h2>Credentials</h2>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card reveal"><div class="cert-icon">✓</div><div><h4>Artificial Intelligence Using Python</h4><p>Certification</p></div></div>
+        <div class="cert-card reveal"><div class="cert-icon">✓</div><div><h4>Generative AI Fundamentals</h4><p>Certification</p></div></div>
+        <div class="cert-card reveal"><div class="cert-icon">✓</div><div><h4>Flutter App Development</h4><p>Certification</p></div></div>
+        <div class="cert-card reveal"><div class="cert-icon">✓</div><div><h4>Cybersecurity Course</h4><p>Certification</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">contact</div>
+        <h2>Let's build something exact</h2>
+        <p>Open to Software Developer and AI Developer roles across Kerala and  — full-time or internship.</p>
+      </div>
+      <div class="contact-grid">
+        <ul class="contact-list reveal">
+          <li><a href="mailto:pauleldhose2004@gmail.com"><span><span class="k">Email</span>pauleldhose2004@gmail.com</span> <span>↗</span></a></li>
+          <li><a href="tel:+919446892728"><span><span class="k">Phone</span>+91 94468 92728</span> <span>↗</span></a></li>
+          <li><a href="https://github.com/pauleldhose2004" target="_blank" rel="noopener"><span><span class="k">GitHub</span>github.com/pauleldhose2004</span> <span>↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/paule2004" target="_blank" rel="noopener"><span><span class="k">LinkedIn</span>linkedin.com/in/paule2004</span> <span>↗</span></a></li>
+        </ul>
+        <div class="contact-cta reveal">
+          <h3>Prefer email?</h3>
+          <p>Send a short note about the role and I'll reply within a day — happy to share the full resume, walk through the PQC paper, or demo any of the projects above.</p>
+          <a href="mailto:pauleldhose2004@gmail.com?subject=Let's%20talk" class="btn btn-primary">Send an email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Paul Eldhose. Built for exact restoration — every byte, every session key.</p>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // checksum divider: cycle through a fresh hex string periodically for a subtle "live verification" feel
+  const chars = '0123456789abcdef';
+  function randHash(len){
+    let s = '';
+    for(let i=0;i<len;i++) s += chars[Math.floor(Math.random()*chars.length)];
+    return s;
+  }
+  const hashEl = document.getElementById('hashstring');
+  if (hashEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { hashEl.textContent = randHash(64); }, 3200);
+  }
+</script>
+
+</body>
+</html>
